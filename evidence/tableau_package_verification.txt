@@ -5,3 +5,11 @@ Original worksheets/dashboards/windows preserved (publication references removed
 ZIP integrity: PASS
 Embedded CSV values compared with current output: PASS
 Tableau application rendering / Hyper refresh: NOT RUN
+
+--- Final saved workbook verification (following Tableau Public reconnect) ---
+Tableau Public dashboard screenshot: issue rows 23, issue ratio 18.55%, urgent rows 13; additional rules visible.
+Final TWBX ZIP integrity: PASS
+Worksheets: 4; dashboards: 1
+quality_rule_monitoring and quality_kpi: extract enabled; both referenced Hyper files included.
+Uploaded workbook Git blob SHA: 6cf4e38c2561e4363e10755bdf74937254324a88 (matches supplied file).
+Independent Hyper content query / reopening final saved workbook: NOT RUN

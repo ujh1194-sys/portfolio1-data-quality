@@ -47,11 +47,11 @@ python run_sql.py
 | sql_comparison.csv | 위반 행 번호 대조 |
 | fixtures/edge_orders.csv | 별도 예외 테스트 입력 |
 | evidence/ | [검증 로그와 시각화](evidence/README.md) |
-| tableau/quality_dashboard.twbx | 최신 CSV 연결 워크북 (Tableau 앱 열기 미검증) |
+| tableau/quality_dashboard.twbx | 최신 데이터 추출 포함 워크북 (Tableau Public 화면 확인) |
 | source_reference/ | 기존 Excel·Tableau 및 별도 연습용 파일 보존 |
 
 ## 예외 입력 검증
 별도 작업 폴더에 코드, SQL, Control Matrix를 복사한 뒤 `fixtures/edge_orders.csv`를 `portfolio1_orders_raw.csv`라는 이름으로 저장하여 두 명령을 실행합니다. 원본 저장소에서 데이터를 교체하지 않습니다. 기대값과 실제 결과는 [예외 검사 기록](evidence/edge_test_results.csv)에 있습니다. 빈 입력도 별도로 확인했습니다.
 
 ## 범위 및 AI 활용
-실제 운영 데이터가 아닌 개인 학습 프로젝트입니다. 코드와 문서 구성에 생성형 AI의 도움을 받았습니다. 기본 CSV 읽기, 조건 필터링, NULL/중복, SQL 조회·집계·결합 개념을 중심으로 구성했습니다. 형식 오류를 처리하는 `errors="coerce"`와 SQL JOIN에 대응하는 pandas `merge` 등은 보완에 필요한 최소 문법입니다. `run_sql.py`는 CSV를 SQLite에 적재하고 결과를 대조하는 실행 보조 도구입니다. 최신 대시보드는 Python으로 생성한 실제 CSV 기반 시각화이며 Tableau 실행 화면은 아닙니다. 기존 Tableau 워크북의 시트 4개와 대시보드 레이아웃을 유지한 [최신 CSV 연결본](tableau/quality_dashboard.twbx)을 포함했습니다. 내장 CSV는 14개 규칙과 최신 KPI에 맞게 검증했습니다. 기존 Hyper 추출 대신 파일 기반 연결로 변경했으며 Tableau 앱에서 열기·화면 렌더링·추출 재생성은 미검증입니다. [원본 워크북](source_reference/tableau_original.twbx)과 별도 연습용 Excel(30행)은 참고자료로 보존했습니다. [검증 및 열기 방법](evidence/README.md)을 참고하세요.
+실제 운영 데이터가 아닌 개인 학습 프로젝트입니다. 코드와 문서 구성에 생성형 AI의 도움을 받았습니다. 기본 CSV 읽기, 조건 필터링, NULL/중복, SQL 조회·집계·결합 개념을 중심으로 구성했습니다. 형식 오류를 처리하는 `errors="coerce"`와 SQL JOIN에 대응하는 pandas `merge` 등은 보완에 필요한 최소 문법입니다. `run_sql.py`는 CSV를 SQLite에 적재하고 결과를 대조하는 실행 보조 도구입니다. 최신 대시보드는 Python으로 생성한 실제 CSV 기반 시각화이며 Tableau 실행 화면은 아닙니다. 기존 Tableau 워크북의 시트 4개와 대시보드 레이아웃을 유지한 [최신 추출 포함 워크북](tableau/quality_dashboard.twbx)을 포함했습니다. Tableau Public에서 최신 CSV를 연결하고 대시보드의 문제 행 23건, 비율 18.55%, 우선 대응 13건 및 추가 규칙 표시를 확인한 뒤 저장했습니다. 저장본의 ZIP 무결성, 두 Hyper 추출 파일 및 연결 설정, GitHub 업로드 파일 일치를 확인했습니다. Hyper 내부 데이터의 독립 조회 및 저장본 재실행은 별도로 검증하지 않았습니다. [원본 워크북](source_reference/tableau_original.twbx)과 별도 연습용 Excel(30행)은 참고자료로 보존했습니다. [검증 및 열기 방법](evidence/README.md)을 참고하세요.
