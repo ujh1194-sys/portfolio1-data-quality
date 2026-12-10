@@ -1,175 +1,57 @@
+# 주문 데이터 품질 모니터링
 
-# 주문 데이터 품질 모니터링 프로젝트
+가상 주문 CSV에서 품질 규칙 위반 행을 찾아 규칙별 건수, 대응 우선순위, 후속 조치를 정리하는 개인 학습 프로젝트입니다. Python/pandas와 SQL의 검사 결과를 원본 행 번호 단위로 비교했습니다.
 
-## 프로젝트 개요
+![품질 검사 결과](evidence/quality_dashboard.png)
 
-가상의 주문 데이터에서 NULL, 중복, 허용값 위반, 금액 오류, 날짜·시간 오류를 탐지하고,
-운영 대응 우선순위와 후속 조치를 정의한 데이터 품질 모니터링 프로젝트입니다.
-
-pandas를 이용해 데이터 품질 검사를 수행하고,
-규칙별 오류율과 주요 KPI를 Tableau 대시보드로 시각화했습니다.
-
-## 사용 기술
-
-- Python
-- pandas
-- CSV
-- Tableau
-- Git / GitHub
-
-## 주요 결과
-
-총 124행의 가상 주문 데이터를 대상으로 9개의 데이터 품질 규칙을 검사했습니다.
-
-- 전체 데이터: 124행
-- 문제 행: 23행
-- 문제 행 비율: 18.55%
-- 우선 대응 행: 13행
-- 확인 필요 행: 10행
-- 전체 품질 규칙: 9개
-- 실제 오류가 발생한 품질 규칙: 8개
-
-규칙별 품질 검사 결과는 다음과 같습니다.
-
-| 품질 규칙 | 오류 행 수 |
+## 결과
+| 항목 | 값 |
 |---|---:|
-| order_id 중복 | 8 |
-| updated_at 시간 순서 위반 | 4 |
-| customer_id NULL | 3 |
-| status 허용값 위반 | 3 |
-| amount 0 이하 | 2 |
-| payment_method 허용값 위반 | 2 |
-| 미래 order_date | 2 |
-| amount NULL | 1 |
-| order_id NULL | 0 |
+| 원본 주문 행 | 124 |
+| 검사 규칙 | 14 |
+| 위반 규칙 발생 | 8 |
+| 문제 행 (중복 집계 제외) | 23 |
+| 문제 행 비율 | 18.55% |
+| 우선 대응 / 확인 필요 | 13 / 10 |
+| Python/SQL 위반 행 일치 | 14/14 |
+| 예외 입력 기대 결과 일치 | 17/17 |
 
-하나의 행에서 여러 품질 규칙을 동시에 위반할 수 있으므로,
-규칙별 오류 행 수의 합계와 전체 문제 행 수는 다를 수 있습니다.
+23행에서 총 25건의 규칙 위반이 발생했습니다. 18.55%는 가상 데이터의 문제 행 비율이며 개선율이 아닙니다. 기존 9개 규칙에 금액 형식, 주문 날짜 및 갱신 시각의 누락·형식 검사 5개를 추가했습니다. 기존 원본 데이터는 변경하지 않았습니다.
 
-문제 행 비율 18.55%는 전체 데이터 중 하나 이상의 품질 규칙을 위반한 행의 비율이며,
-품질 개선율을 의미하지 않습니다.
+## 검사 범위 및 기준
+- 완전성: 주문·고객 ID, 금액, 주문 날짜, 갱신 시각의 누락
+- 유일성: NULL이 아닌 주문 ID의 중복 (중복 그룹의 모든 행)
+- 유효성: 상태·결제수단 허용값, 금액 형식·양수, 날짜 형식, 미래 주문
+- 일관성: 갱신 시각이 주문 날짜보다 이전인지 검사
+- 기준일은 실습 조건인 2026-09-21. 데이터에 표준 날짜/시각 형식을 가정하고 공백값은 누락으로 분류합니다. 다른 컬럼의 업무 규칙이나 누락된 컬럼/파일 복구 등은 검사 범위 밖입니다.
+- 운영 대응 우선순위는 `quality_rule_catalog.csv` 기준. `severity` 컬럼명은 기존 형식을 유지한 것이며 의미는 우선 대응 여부입니다.
 
-각 오류 행에 위반 규칙, 위반 규칙 개수, 운영 대응 우선순위, 후속 조치를 연결하고,
-규칙별 오류율과 전체 품질 KPI를 Tableau 대시보드로 시각화했습니다.
-
-## 수행 내용
-
-- pandas를 이용한 주문 데이터 품질 검사
-- NULL, 중복, 허용값, 금액, 날짜·시간 규칙 검증
-- 여러 품질 문제가 동시에 발생한 행의 오류 규칙 통합
-- 조건별 오류 개수 누적 및 문제 행 추출
-- 문제 유형에 따른 운영 대응 우선순위 및 후속 조치 정의
-- 규칙별 오류 행 수와 오류율 계산
-- Tableau 기반 데이터 품질 모니터링 대시보드 구성
-- Quality Rule Catalog를 이용한 품질 규칙 문서화
-- Control Matrix를 이용한 품질 규칙과 업무 위험 연결
-- Data Lineage를 이용한 데이터 처리 흐름 문서화
-
-## 데이터 품질 규칙
-
-주문 데이터의 품질을 확인하기 위해 다음 품질 차원을 기준으로 규칙을 정의했습니다.
-
-- 완전성: 필수 데이터의 NULL 여부 확인
-- 유일성: order_id 중복 여부 확인
-- 유효성: 상태 코드, 결제수단, 금액, 날짜 값이 허용 기준에 맞는지 확인
-- 일관성: 주문 날짜와 갱신 시각의 논리적 순서 확인
-
-전체 품질 규칙은 `quality_rule_catalog.csv`에서 관리합니다.
-
-미래 주문 날짜 검사는 실습 데이터의 기준일인 2026-09-21을 기준으로 수행합니다.
-
-## 운영 대응 우선순위
-
-데이터 오류가 주문 건수, 매출 등의 주요 운영 지표에 미칠 수 있는 영향을 고려하여
-문제 행의 대응 우선순위를 분류했습니다.
-
-- 우선 대응: order_id 중복, amount NULL, amount 0 이하, 미래 order_date 중 하나 이상의 오류가 발생한 행
-- 확인 필요: 그 외 품질 오류가 발생한 행
-
-각 행에 발생한 품질 오류에 따라 필요한 후속 조치를 함께 기록했습니다.
-
-기존 CSV 및 Tableau 대시보드와의 호환성을 위해 코드와 결과 파일에서는
-`severity`라는 컬럼명을 유지하지만, 실제 분류 기준은 운영 대응 우선순위입니다.
-
-## Control Matrix
-
-데이터 품질 규칙을 업무 위험과 연결해 관리했습니다.
-
-각 규칙에 대해 다음 항목을 확인했습니다.
-
-- Risk: 데이터 오류로 인해 발생할 수 있는 업무 위험
-- Control: 위험을 발견하기 위한 품질 검사
-- Threshold: 허용 가능한 오류 기준
-- Actual Result: 실제 탐지된 오류 행 수
-- Status: 기준 충족 여부(PASS / FAIL)
-- Action: 문제 발생 시 후속 조치
-
-예를 들어 `order_id` 중복은 주문 건수와 매출의 중복 집계로 이어질 수 있으므로,
-중복 허용 기준을 0건으로 두고 실제 탐지 결과를 확인했습니다.
-
-전체 결과는 `control_matrix.csv`에서 관리합니다.
-
-## Data Lineage
-
-```text
-portfolio1_orders_raw.csv
-        ↓
-dq_check.py
-        ↓
-데이터 품질 검사 및 결과 집계
-        ├── quality_summary.csv
-        ├── quality_issues.csv
-        ├── quality_operations_report.csv
-        ├── quality_rule_monitoring.csv
-        └── quality_kpi.csv
-                ↓
-        Tableau 시각화
-                ↓
-주문 데이터 품질 모니터링 대시보드
-```
-
-## 주요 결과 파일
-
-| 파일명 | 설명 |
-|---|---|
-| portfolio1_orders_raw.csv | 가상 주문 원본 데이터 |
-| dq_check.py | 데이터 품질 검사 및 보고서 생성 코드 |
-| quality_summary.csv | 품질 규칙별 오류 행 수 |
-| quality_issues.csv | 품질 오류가 발생한 주문 행과 위반 규칙 |
-| quality_operations_report.csv | 운영 대응 우선순위 및 후속 조치 |
-| quality_rule_monitoring.csv | 품질 규칙별 오류 행 수와 오류율 |
-| quality_kpi.csv | 전체 데이터 품질 KPI |
-| quality_rule_catalog.csv | 데이터 품질 규칙 정의서 |
-| control_matrix.csv | 업무 위험 및 품질 통제 기준 |
-
-## 실행 방법
-
-Python과 pandas가 설치된 환경에서 프로젝트 폴더를 엽니다.
-
-pandas가 설치되어 있지 않다면 다음 명령어로 설치합니다.
-
+## 실행
+Python 3와 pandas 2.2.3으로 확인했습니다. 저장소 폴더에서:
 ```bash
-pip install pandas
-```
-
-원본 CSV 파일과 Python 파일이 있는 프로젝트 폴더에서 다음 명령어를 실행합니다.
-
-```bash
+pip install pandas==2.2.3
 python dq_check.py
+python run_sql.py
 ```
+첫 프로그램은 품질 결과 CSV와 `normalized_orders.csv`를 갱신합니다. SQL은 `quality_checks.sql`의 SELECT, WHERE, GROUP BY, HAVING을 실행하며, 비교 결과를 `sql_comparison.csv`에 기록합니다. 형식 변환은 Python과 SQL에서 공유하므로 파싱 자체를 독립적으로 검증하는 것은 아닙니다.
 
-실행하면 데이터 품질 검사 결과가 터미널에 출력되고,
-5개의 품질 검사 결과 CSV 파일이 생성됩니다.
+## 주요 산출물
+| 파일 | 설명 |
+|---|---|
+| portfolio1_orders_raw.csv | 가상 원본 (유지) |
+| dq_check.py / quality_checks.sql | Python / SQL 검사 |
+| quality_rule_catalog.csv / control_matrix.csv | 규칙 정의 및 통제 결과 (자동 갱신) |
+| quality_summary.csv / quality_issues.csv | 규칙별 위반 및 문제 행 상세 |
+| quality_operations_report.csv | 대응 우선순위 및 후속 조치 |
+| quality_rule_monitoring.csv / quality_kpi.csv | 품질 지표 |
+| sql_comparison.csv | 위반 행 번호 대조 |
+| fixtures/edge_orders.csv | 별도 예외 테스트 입력 |
+| evidence/ | [검증 로그와 시각화](evidence/README.md) |
+| tableau/quality_dashboard.twbx | 최신 CSV 연결 워크북 (Tableau 앱 열기 미검증) |
+| source_reference/ | 기존 Excel·Tableau 및 별도 연습용 파일 보존 |
 
-생성된 결과 데이터를 Tableau에서 활용하여 품질 상태를 시각화할 수 있습니다.
+## 예외 입력 검증
+별도 작업 폴더에 코드, SQL, Control Matrix를 복사한 뒤 `fixtures/edge_orders.csv`를 `portfolio1_orders_raw.csv`라는 이름으로 저장하여 두 명령을 실행합니다. 원본 저장소에서 데이터를 교체하지 않습니다. 기대값과 실제 결과는 [예외 검사 기록](evidence/edge_test_results.csv)에 있습니다. 빈 입력도 별도로 확인했습니다.
 
-## 프로젝트 범위 및 AI 활용
-
-본 프로젝트는 실제 기업의 운영 데이터가 아닌 가상의 주문 데이터를 활용한 개인 학습 프로젝트입니다.
-
-코드 작성 및 정리 과정에서 생성형 AI의 도움을 활용했습니다.
-복잡한 구현 방식보다 조건 검사, 데이터 필터링, 오류 집계 등
-기초 Python 및 pandas 문법을 중심으로 코드를 구성했습니다.
-
-프로젝트의 목적은 데이터 품질 오류 탐지, 검증 결과 집계,
-운영 대응 우선순위 분류 및 결과 보고 과정을 학습하는 것입니다.
+## 범위 및 AI 활용
+실제 운영 데이터가 아닌 개인 학습 프로젝트입니다. 코드와 문서 구성에 생성형 AI의 도움을 받았습니다. 기본 CSV 읽기, 조건 필터링, NULL/중복, SQL 조회·집계·결합 개념을 중심으로 구성했습니다. 형식 오류를 처리하는 `errors="coerce"`와 SQL JOIN에 대응하는 pandas `merge` 등은 보완에 필요한 최소 문법입니다. `run_sql.py`는 CSV를 SQLite에 적재하고 결과를 대조하는 실행 보조 도구입니다. 최신 대시보드는 Python으로 생성한 실제 CSV 기반 시각화이며 Tableau 실행 화면은 아닙니다. 기존 Tableau 워크북의 시트 4개와 대시보드 레이아웃을 유지한 [최신 CSV 연결본](tableau/quality_dashboard.twbx)을 포함했습니다. 내장 CSV는 14개 규칙과 최신 KPI에 맞게 검증했습니다. 기존 Hyper 추출 대신 파일 기반 연결로 변경했으며 Tableau 앱에서 열기·화면 렌더링·추출 재생성은 미검증입니다. [원본 워크북](source_reference/tableau_original.twbx)과 별도 연습용 Excel(30행)은 참고자료로 보존했습니다. [검증 및 열기 방법](evidence/README.md)을 참고하세요.

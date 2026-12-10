@@ -1,0 +1,15 @@
+﻿rule_id,python_rows,sql_rows,row_match,sql_row_numbers
+DQ-01,1,1,True,[2]
+DQ-02,2,2,True,"[13, 14]"
+DQ-03,1,1,True,[8]
+DQ-04,1,1,True,[13]
+DQ-05,1,1,True,[8]
+DQ-06,1,1,True,[9]
+DQ-07,1,1,True,[16]
+DQ-08,1,1,True,[12]
+DQ-09,1,1,True,[17]
+DQ-10,2,2,True,"[3, 15]"
+DQ-11,1,1,True,[5]
+DQ-12,1,1,True,[4]
+DQ-13,1,1,True,[6]
+DQ-14,1,1,True,[7]

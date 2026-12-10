@@ -1,0 +1,7 @@
+Tableau package static verification
+quality_rule_monitoring.csv: 14 rows; original field schema ['품질 규칙', '오류 행 수', '전체 행 수', '오류율(%)']
+quality_kpi.csv: 1 rows; original field schema ['전체 행 수', '문제 행 수', '문제 행 비율(%)', '우선 대응 행 수', '확인 필요 행 수', '문제 발생 규칙 수']
+Original worksheets/dashboards/windows preserved (publication references removed).
+ZIP integrity: PASS
+Embedded CSV values compared with current output: PASS
+Tableau application rendering / Hyper refresh: NOT RUN

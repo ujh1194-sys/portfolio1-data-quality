@@ -1,0 +1,18 @@
+﻿order_id,order_date,customer_id,status,amount,payment_method,region,updated_at
+F01,2026-09-01,CUST-1017,cancelled,25700,kakao_pay,부산,2026-09-01 03:00:00
+,2026-09-01,CUST-1017,cancelled,25700,kakao_pay,부산,2026-09-01 03:00:00
+F03,2026-09-01,CUST-1017,cancelled,abc,kakao_pay,부산,2026-09-01 03:00:00
+F04,not-a-date,CUST-1017,cancelled,25700,kakao_pay,부산,2026-09-01 03:00:00
+F05,,CUST-1017,cancelled,25700,kakao_pay,부산,2026-09-01 03:00:00
+F06,2026-09-01,CUST-1017,cancelled,25700,kakao_pay,부산,
+F07,2026-09-01,CUST-1017,cancelled,25700,kakao_pay,부산,bad
+F08,2026-09-01,,cancelled,,kakao_pay,부산,2026-09-01 03:00:00
+F09,2026-09-01,CUST-1017,cancelled,0,kakao_pay,부산,2026-09-01 03:00:00
+F10,2026-09-01,CUST-1017,cancelled,1,kakao_pay,부산,2026-09-01 03:00:00
+F11,2026-09-21,CUST-1017,cancelled,25700,kakao_pay,부산,2026-09-21 00:00:00
+F12,2026-09-22,CUST-1017,cancelled,25700,kakao_pay,부산,2026-09-22 00:00:00
+DUP,2026-09-01,CUST-1017,bad,25700,kakao_pay,부산,2026-09-01 03:00:00
+DUP,2026-09-01,CUST-1017,cancelled,25700,kakao_pay,부산,2026-09-01 03:00:00
+F15,2026-09-01,CUST-1017,cancelled,inf,kakao_pay,부산,2026-09-01 03:00:00
+F16,2026-09-01,CUST-1017,cancelled,25700,unknown,부산,2026-09-01 03:00:00
+F17,2026-09-01,CUST-1017,cancelled,25700,kakao_pay,부산,2026-08-31 23:59:59

@@ -1,10 +1,15 @@
-﻿품질 규칙,오류 행 수,전체 행 수,오류율(%)
-order_id 중복,8,124,6.45
-updated_at 시간 순서 위반,4,124,3.23
-customer_id NULL,3,124,2.42
-status 허용값 위반,3,124,2.42
-amount 0 이하,2,124,1.61
-payment_method 허용값 위반,2,124,1.61
-미래 order_date,2,124,1.61
-amount NULL,1,124,0.81
-order_id NULL,0,124,0.0
+﻿rule_id,품질 규칙,오류 행 수,전체 행 수,오류율(%)
+DQ-02,order_id 중복,8,124,6.45
+DQ-09,updated_at 시간 순서 위반,4,124,3.23
+DQ-03,customer_id NULL,3,124,2.42
+DQ-04,status 허용값 위반,3,124,2.42
+DQ-06,amount 0 이하,2,124,1.61
+DQ-07,payment_method 허용값 위반,2,124,1.61
+DQ-08,미래 order_date,2,124,1.61
+DQ-05,amount NULL,1,124,0.81
+DQ-01,order_id NULL,0,124,0.0
+DQ-10,amount 형식 오류,0,124,0.0
+DQ-11,order_date NULL,0,124,0.0
+DQ-12,order_date 형식 오류,0,124,0.0
+DQ-13,updated_at NULL,0,124,0.0
+DQ-14,updated_at 형식 오류,0,124,0.0
